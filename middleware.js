@@ -1,4 +1,5 @@
 const jwt = require("jsonwebtoken");
+require("dotenv").config();
 
 const authMiddleware = (req, res, next) => {
 
@@ -10,7 +11,7 @@ const authMiddleware = (req, res, next) => {
         return;
     }
 
-    const decoded = jwt.verify(token, "secret_123");
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
     const userId = parseInt(decoded.id);  // comes in string , need to convert into int
 
     if(userId){
